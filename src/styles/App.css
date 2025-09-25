@@ -1,0 +1,176 @@
+/* =========================================================
+   DEV@Deakin — Polished UI Theme (light/dark, responsive)
+   ========================================================= */
+
+/* ---------- Color system ---------- */
+:root{
+  color-scheme: light dark;
+  --bg: #0b0f17;
+  --surface: #121828;
+  --card: #0f1524;
+  --text: #e9edf7;
+  --muted: #a8b2c7;
+  --border: #1e2638;
+
+  --brand: #6366f1;     /* indigo-500 */
+  --brand-600: #5458e8; /* indigo-600 */
+  --ring: #7c3aed;      /* violet-600 */
+  --success:#10b981;    /* emerald */
+  --danger:#ef4444;     /* red-500 */
+
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --gap: 20px;
+}
+
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f6f7fb;
+    --surface:#ffffffcc;
+    --card:#ffffff;
+    --text:#0b1020;
+    --muted:#59637a;
+    --border:#e8ecf3;
+
+    --shadow: 0 10px 30px rgba(15,23,42,.08);
+  }
+}
+
+/* ---------- Base ---------- */
+*{ box-sizing: border-box }
+html, body, #root { height: 100% }
+body{
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 800px at 20% -10%, rgba(99,102,241,.20), transparent 55%),
+              radial-gradient(1000px 700px at 120% 10%, rgba(124,58,237,.18), transparent 60%),
+              var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { color: inherit; text-decoration: none }
+img{ max-width: 100%; display: block }
+
+/* ---------- Layout ---------- */
+.container{ max-width: 1040px; margin: 32px auto; padding: 0 18px }
+.page-title{ margin: 0 0 16px; font-size: 28px; letter-spacing: .2px }
+.grid-2{ display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap) }
+@media (max-width: 880px){ .grid-2{ grid-template-columns: 1fr } }
+
+/* ---------- Navbar (glassy) ---------- */
+.navbar{
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: saturate(180%) blur(10px);
+  background: linear-gradient(180deg, rgba(15,17,26,.65), rgba(15,17,26,.35));
+  border-bottom: 1px solid var(--border);
+}
+.navbar-inner{
+  max-width: 1040px; margin: 0 auto; padding: 12px 18px;
+  display: flex; align-items: center; gap: 16px;
+}
+.brand{
+  margin-right: auto; font-weight: 800; letter-spacing: .3px;
+  color: #fff; padding: 6px 10px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--ring) 100%);
+}
+.navbar a{
+  padding: 8px 10px; border-radius: 10px; font-weight: 600; color: var(--muted);
+  transition: color .18s ease, background .18s ease, transform .04s ease;
+}
+.navbar a:hover{ color: var(--text); background: rgba(255,255,255,.06) }
+
+/* ---------- Cards ---------- */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.0)) , var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.card h3{ margin-top: 0; font-size: 20px }
+
+/* ---------- Buttons ---------- */
+.btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-weight: 700; border-radius: var(--radius-sm);
+  padding: 11px 16px; border: 1px solid var(--border);
+  background: transparent; color: var(--text);
+  transition: transform .05s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.btn:hover{ border-color: color-mix(in oklab, var(--ring) 50%, var(--border)) }
+.btn:active{ transform: translateY(1px) }
+
+.btn-primary{
+  background: linear-gradient(135deg, var(--brand), var(--ring));
+  border: none; color: #fff;
+  box-shadow: 0 10px 20px rgba(79,70,229,.25);
+}
+.btn-primary:hover{
+  filter: brightness(.98);
+  box-shadow: 0 12px 24px rgba(79,70,229,.30);
+}
+.btn[disabled]{ opacity: .6; cursor: not-allowed }
+
+/* ---------- Forms ---------- */
+label{ display:block; font-weight: 700; color: var(--muted); margin: 10px 0 6px }
+input, textarea, select{
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px; outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+input::placeholder, textarea::placeholder{ color: color-mix(in oklab, var(--muted) 75%, transparent) }
+input:focus, textarea:focus, select:focus{
+  border-color: color-mix(in oklab, var(--brand) 50%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 22%, transparent);
+}
+
+/* ---------- Lists ---------- */
+ul{ padding-left: 18px; margin: 10px 0 18px }
+li{ margin: 6px 0 }
+
+/* ---------- Markdown preview ---------- */
+.markdown-body{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px; line-height: 1.6;
+}
+.markdown-body h1,.markdown-body h2,.markdown-body h3{ margin: 12px 0 6px }
+.markdown-body pre{ background: #0d1117; color:#e6edf3; padding: 12px; border-radius: 10px; overflow:auto }
+.markdown-body code{ background: rgba(124,58,237,.15); padding: 2px 6px; border-radius: 6px }
+
+/* ---------- CodeMirror v5 ---------- */
+.CodeMirror{
+  height: auto; min-height: 190px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 0;
+}
+.cm-s-neo.CodeMirror{ background: var(--surface); color: var(--text) }
+.cm-s-neo .CodeMirror-gutters{
+  background: transparent; border-right: 1px solid var(--border); color: var(--muted)
+}
+.cm-s-neo .cm-keyword{ color: #93c5fd }      /* sky-300 */
+.cm-s-neo .cm-def{ color: #c084fc }          /* violet-400 */
+.cm-s-neo .cm-string{ color: #86efac }       /* green-300 */
+.cm-s-neo .cm-number{ color: #fca5a5 }       /* red-300 */
+.cm-s-neo .cm-comment{ color: #94a3b8 }      /* slate-400 */
+
+/* ---------- Helpers ---------- */
+.muted{ color: var(--muted) }
+.center{ text-align: center }
+.max-600{ max-width: 600px; margin: 0 auto }
+.mt-16{ margin-top: 16px }
+.mt-24{ margin-top: 24px }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; animation: none !important }
+}
